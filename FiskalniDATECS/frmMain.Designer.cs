@@ -28,34 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMainFiskalni));
             this.gbArtikal = new System.Windows.Forms.GroupBox();
+            this.txtFiskalniBr = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.rbPdvK = new System.Windows.Forms.RadioButton();
             this.rbPdvE = new System.Windows.Forms.RadioButton();
-            this.txtNapomena = new System.Windows.Forms.TextBox();
-            this.label14 = new System.Windows.Forms.Label();
             this.txtBrojRacuna = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.txtKolicina = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
             this.txtIznos = new System.Windows.Forms.TextBox();
-            this.txtPLU = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.txtRabat = new System.Windows.Forms.TextBox();
             this.txtNaziv = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtMjera = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.gbKupac = new System.Windows.Forms.GroupBox();
             this.rbNemaKupac = new System.Windows.Forms.RadioButton();
             this.rbImaKupac = new System.Windows.Forms.RadioButton();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
             this.txtIDbroj = new System.Windows.Forms.TextBox();
-            this.txtPDVbroj = new System.Windows.Forms.TextBox();
             this.txtPostanski = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.txtAdresa = new System.Windows.Forms.TextBox();
@@ -74,6 +69,7 @@
             this.rbFiskalni = new System.Windows.Forms.RadioButton();
             this.btnCancle = new System.Windows.Forms.Button();
             this.btnFiskalizuj = new System.Windows.Forms.Button();
+            this.btnPrintA4 = new System.Windows.Forms.Button();
             this.gbArtikal.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.gbKupac.SuspendLayout();
@@ -83,35 +79,48 @@
             // 
             // gbArtikal
             // 
+            this.gbArtikal.Controls.Add(this.txtFiskalniBr);
+            this.gbArtikal.Controls.Add(this.label1);
             this.gbArtikal.Controls.Add(this.groupBox1);
-            this.gbArtikal.Controls.Add(this.txtNapomena);
-            this.gbArtikal.Controls.Add(this.label14);
             this.gbArtikal.Controls.Add(this.txtBrojRacuna);
             this.gbArtikal.Controls.Add(this.label7);
             this.gbArtikal.Controls.Add(this.txtKolicina);
-            this.gbArtikal.Controls.Add(this.label1);
             this.gbArtikal.Controls.Add(this.txtIznos);
-            this.gbArtikal.Controls.Add(this.txtPLU);
             this.gbArtikal.Controls.Add(this.label6);
             this.gbArtikal.Controls.Add(this.label2);
             this.gbArtikal.Controls.Add(this.txtRabat);
             this.gbArtikal.Controls.Add(this.txtNaziv);
             this.gbArtikal.Controls.Add(this.label5);
-            this.gbArtikal.Controls.Add(this.label3);
-            this.gbArtikal.Controls.Add(this.txtMjera);
             this.gbArtikal.Controls.Add(this.label4);
             this.gbArtikal.Location = new System.Drawing.Point(12, 12);
             this.gbArtikal.Name = "gbArtikal";
-            this.gbArtikal.Size = new System.Drawing.Size(362, 262);
+            this.gbArtikal.Size = new System.Drawing.Size(362, 233);
             this.gbArtikal.TabIndex = 24;
             this.gbArtikal.TabStop = false;
             this.gbArtikal.Text = "Artikal";
+            // 
+            // txtFiskalniBr
+            // 
+            this.txtFiskalniBr.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.txtFiskalniBr.Location = new System.Drawing.Point(125, 173);
+            this.txtFiskalniBr.Name = "txtFiskalniBr";
+            this.txtFiskalniBr.Size = new System.Drawing.Size(72, 22);
+            this.txtFiskalniBr.TabIndex = 22;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(24, 176);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(97, 16);
+            this.label1.TabIndex = 21;
+            this.label1.Text = "Fiskalni broj:";
             // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.rbPdvK);
             this.groupBox1.Controls.Add(this.rbPdvE);
-            this.groupBox1.Location = new System.Drawing.Point(241, 176);
+            this.groupBox1.Location = new System.Drawing.Point(241, 142);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(115, 80);
             this.groupBox1.TabIndex = 20;
@@ -132,7 +141,7 @@
             // 
             this.rbPdvE.AutoSize = true;
             this.rbPdvE.Checked = true;
-            this.rbPdvE.Location = new System.Drawing.Point(6, 21);
+            this.rbPdvE.Location = new System.Drawing.Point(7, 22);
             this.rbPdvE.Name = "rbPdvE";
             this.rbPdvE.Size = new System.Drawing.Size(81, 20);
             this.rbPdvE.TabIndex = 18;
@@ -140,27 +149,10 @@
             this.rbPdvE.Text = "Stopa E";
             this.rbPdvE.UseVisualStyleBackColor = true;
             // 
-            // txtNapomena
-            // 
-            this.txtNapomena.Location = new System.Drawing.Point(128, 86);
-            this.txtNapomena.Name = "txtNapomena";
-            this.txtNapomena.Size = new System.Drawing.Size(204, 22);
-            this.txtNapomena.TabIndex = 17;
-            this.txtNapomena.Text = "Broj Računa-fakture";
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(30, 89);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(92, 16);
-            this.label14.TabIndex = 16;
-            this.label14.Text = "Napomena: ";
-            // 
             // txtBrojRacuna
             // 
             this.txtBrojRacuna.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtBrojRacuna.Location = new System.Drawing.Point(128, 230);
+            this.txtBrojRacuna.Location = new System.Drawing.Point(125, 142);
             this.txtBrojRacuna.Name = "txtBrojRacuna";
             this.txtBrojRacuna.Size = new System.Drawing.Size(72, 22);
             this.txtBrojRacuna.TabIndex = 15;
@@ -168,7 +160,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(27, 233);
+            this.label7.Location = new System.Drawing.Point(24, 145);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(95, 16);
             this.label7.TabIndex = 14;
@@ -176,42 +168,24 @@
             // 
             // txtKolicina
             // 
-            this.txtKolicina.Location = new System.Drawing.Point(128, 146);
+            this.txtKolicina.Location = new System.Drawing.Point(125, 58);
             this.txtKolicina.Name = "txtKolicina";
             this.txtKolicina.Size = new System.Drawing.Size(72, 22);
             this.txtKolicina.TabIndex = 9;
             this.txtKolicina.Text = "1";
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(30, 33);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(92, 16);
-            this.label1.TabIndex = 2;
-            this.label1.Text = "PLU artikla: ";
-            // 
             // txtIznos
             // 
             this.txtIznos.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.txtIznos.Location = new System.Drawing.Point(128, 202);
+            this.txtIznos.Location = new System.Drawing.Point(125, 114);
             this.txtIznos.Name = "txtIznos";
             this.txtIznos.Size = new System.Drawing.Size(72, 22);
             this.txtIznos.TabIndex = 13;
             // 
-            // txtPLU
-            // 
-            this.txtPLU.Location = new System.Drawing.Point(128, 30);
-            this.txtPLU.MaxLength = 6;
-            this.txtPLU.Name = "txtPLU";
-            this.txtPLU.Size = new System.Drawing.Size(72, 22);
-            this.txtPLU.TabIndex = 3;
-            this.txtPLU.Text = "70000";
-            // 
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(70, 205);
+            this.label6.Location = new System.Drawing.Point(67, 117);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(52, 16);
             this.label6.TabIndex = 12;
@@ -220,7 +194,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(20, 61);
+            this.label2.Location = new System.Drawing.Point(17, 32);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(102, 16);
             this.label2.TabIndex = 4;
@@ -228,7 +202,7 @@
             // 
             // txtRabat
             // 
-            this.txtRabat.Location = new System.Drawing.Point(128, 174);
+            this.txtRabat.Location = new System.Drawing.Point(125, 86);
             this.txtRabat.Name = "txtRabat";
             this.txtRabat.Size = new System.Drawing.Size(72, 22);
             this.txtRabat.TabIndex = 11;
@@ -236,43 +210,25 @@
             // 
             // txtNaziv
             // 
-            this.txtNaziv.Location = new System.Drawing.Point(128, 58);
+            this.txtNaziv.Location = new System.Drawing.Point(125, 29);
             this.txtNaziv.MaxLength = 32;
             this.txtNaziv.Name = "txtNaziv";
             this.txtNaziv.Size = new System.Drawing.Size(204, 22);
             this.txtNaziv.TabIndex = 5;
-            this.txtNaziv.Text = "Zakupnina";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(64, 177);
+            this.label5.Location = new System.Drawing.Point(61, 89);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(58, 16);
             this.label5.TabIndex = 10;
             this.label5.Text = "Rabat: ";
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(67, 121);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(55, 16);
-            this.label3.TabIndex = 6;
-            this.label3.Text = "Mjera: ";
-            // 
-            // txtMjera
-            // 
-            this.txtMjera.Location = new System.Drawing.Point(128, 118);
-            this.txtMjera.Name = "txtMjera";
-            this.txtMjera.Size = new System.Drawing.Size(72, 22);
-            this.txtMjera.TabIndex = 7;
-            this.txtMjera.Text = "KOM";
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(51, 149);
+            this.label4.Location = new System.Drawing.Point(48, 61);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(71, 16);
             this.label4.TabIndex = 8;
@@ -284,9 +240,7 @@
             this.gbKupac.Controls.Add(this.rbImaKupac);
             this.gbKupac.Controls.Add(this.label8);
             this.gbKupac.Controls.Add(this.label9);
-            this.gbKupac.Controls.Add(this.label10);
             this.gbKupac.Controls.Add(this.txtIDbroj);
-            this.gbKupac.Controls.Add(this.txtPDVbroj);
             this.gbKupac.Controls.Add(this.txtPostanski);
             this.gbKupac.Controls.Add(this.label11);
             this.gbKupac.Controls.Add(this.txtAdresa);
@@ -294,9 +248,9 @@
             this.gbKupac.Controls.Add(this.txtGrad);
             this.gbKupac.Controls.Add(this.label13);
             this.gbKupac.Controls.Add(this.txtNazivKupca);
-            this.gbKupac.Location = new System.Drawing.Point(380, 12);
+            this.gbKupac.Location = new System.Drawing.Point(382, 13);
             this.gbKupac.Name = "gbKupac";
-            this.gbKupac.Size = new System.Drawing.Size(319, 237);
+            this.gbKupac.Size = new System.Drawing.Size(319, 208);
             this.gbKupac.TabIndex = 25;
             this.gbKupac.TabStop = false;
             this.gbKupac.Text = "Komitent";
@@ -304,29 +258,29 @@
             // rbNemaKupac
             // 
             this.rbNemaKupac.AutoSize = true;
-            this.rbNemaKupac.Location = new System.Drawing.Point(135, 29);
+            this.rbNemaKupac.Checked = true;
+            this.rbNemaKupac.Location = new System.Drawing.Point(140, 29);
             this.rbNemaKupac.Name = "rbNemaKupac";
             this.rbNemaKupac.Size = new System.Drawing.Size(113, 20);
             this.rbNemaKupac.TabIndex = 9;
+            this.rbNemaKupac.TabStop = true;
             this.rbNemaKupac.Text = "Nema kupac";
             this.rbNemaKupac.UseVisualStyleBackColor = true;
             // 
             // rbImaKupac
             // 
             this.rbImaKupac.AutoSize = true;
-            this.rbImaKupac.Checked = true;
-            this.rbImaKupac.Location = new System.Drawing.Point(22, 29);
+            this.rbImaKupac.Location = new System.Drawing.Point(27, 29);
             this.rbImaKupac.Name = "rbImaKupac";
             this.rbImaKupac.Size = new System.Drawing.Size(97, 20);
             this.rbImaKupac.TabIndex = 8;
-            this.rbImaKupac.TabStop = true;
             this.rbImaKupac.Text = "Ima kupac";
             this.rbImaKupac.UseVisualStyleBackColor = true;
             // 
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(51, 208);
+            this.label8.Location = new System.Drawing.Point(57, 180);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(59, 16);
             this.label8.TabIndex = 6;
@@ -335,40 +289,23 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(2, 152);
+            this.label9.Location = new System.Drawing.Point(7, 152);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(112, 16);
             this.label9.TabIndex = 3;
             this.label9.Text = "Poštanski Broj:";
             // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(38, 180);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(75, 16);
-            this.label10.TabIndex = 5;
-            this.label10.Text = "PDV Broj:";
-            // 
             // txtIDbroj
             // 
-            this.txtIDbroj.Location = new System.Drawing.Point(120, 205);
+            this.txtIDbroj.Location = new System.Drawing.Point(123, 177);
             this.txtIDbroj.MaxLength = 13;
             this.txtIDbroj.Name = "txtIDbroj";
             this.txtIDbroj.Size = new System.Drawing.Size(115, 22);
             this.txtIDbroj.TabIndex = 7;
             // 
-            // txtPDVbroj
-            // 
-            this.txtPDVbroj.Location = new System.Drawing.Point(120, 177);
-            this.txtPDVbroj.MaxLength = 12;
-            this.txtPDVbroj.Name = "txtPDVbroj";
-            this.txtPDVbroj.Size = new System.Drawing.Size(115, 22);
-            this.txtPDVbroj.TabIndex = 6;
-            // 
             // txtPostanski
             // 
-            this.txtPostanski.Location = new System.Drawing.Point(118, 149);
+            this.txtPostanski.Location = new System.Drawing.Point(123, 149);
             this.txtPostanski.MaxLength = 5;
             this.txtPostanski.Name = "txtPostanski";
             this.txtPostanski.Size = new System.Drawing.Size(117, 22);
@@ -377,7 +314,7 @@
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(49, 124);
+            this.label11.Location = new System.Drawing.Point(54, 124);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(62, 16);
             this.label11.TabIndex = 2;
@@ -385,7 +322,7 @@
             // 
             // txtAdresa
             // 
-            this.txtAdresa.Location = new System.Drawing.Point(118, 121);
+            this.txtAdresa.Location = new System.Drawing.Point(123, 121);
             this.txtAdresa.MaxLength = 32;
             this.txtAdresa.Name = "txtAdresa";
             this.txtAdresa.Size = new System.Drawing.Size(190, 22);
@@ -394,7 +331,7 @@
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(65, 96);
+            this.label12.Location = new System.Drawing.Point(70, 96);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(46, 16);
             this.label12.TabIndex = 1;
@@ -402,7 +339,7 @@
             // 
             // txtGrad
             // 
-            this.txtGrad.Location = new System.Drawing.Point(117, 93);
+            this.txtGrad.Location = new System.Drawing.Point(122, 93);
             this.txtGrad.MaxLength = 26;
             this.txtGrad.Name = "txtGrad";
             this.txtGrad.Size = new System.Drawing.Size(191, 22);
@@ -411,7 +348,7 @@
             // label13
             // 
             this.label13.AutoSize = true;
-            this.label13.Location = new System.Drawing.Point(59, 64);
+            this.label13.Location = new System.Drawing.Point(64, 64);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(51, 16);
             this.label13.TabIndex = 0;
@@ -419,7 +356,7 @@
             // 
             // txtNazivKupca
             // 
-            this.txtNazivKupca.Location = new System.Drawing.Point(117, 61);
+            this.txtNazivKupca.Location = new System.Drawing.Point(122, 61);
             this.txtNazivKupca.MaxLength = 32;
             this.txtNazivKupca.Name = "txtNazivKupca";
             this.txtNazivKupca.Size = new System.Drawing.Size(191, 22);
@@ -431,7 +368,7 @@
             this.gbNacinPlacanja.Controls.Add(this.rbCek);
             this.gbNacinPlacanja.Controls.Add(this.rbKartica);
             this.gbNacinPlacanja.Controls.Add(this.rbVirman);
-            this.gbNacinPlacanja.Location = new System.Drawing.Point(385, 255);
+            this.gbNacinPlacanja.Location = new System.Drawing.Point(385, 227);
             this.gbNacinPlacanja.Name = "gbNacinPlacanja";
             this.gbNacinPlacanja.Size = new System.Drawing.Size(314, 93);
             this.gbNacinPlacanja.TabIndex = 26;
@@ -441,12 +378,10 @@
             // rbGotovina
             // 
             this.rbGotovina.AutoSize = true;
-            this.rbGotovina.Checked = true;
             this.rbGotovina.Location = new System.Drawing.Point(43, 31);
             this.rbGotovina.Name = "rbGotovina";
             this.rbGotovina.Size = new System.Drawing.Size(88, 20);
             this.rbGotovina.TabIndex = 18;
-            this.rbGotovina.TabStop = true;
             this.rbGotovina.Text = "Gotovina";
             this.rbGotovina.UseVisualStyleBackColor = true;
             // 
@@ -473,10 +408,12 @@
             // rbVirman
             // 
             this.rbVirman.AutoSize = true;
+            this.rbVirman.Checked = true;
             this.rbVirman.Location = new System.Drawing.Point(201, 31);
             this.rbVirman.Name = "rbVirman";
             this.rbVirman.Size = new System.Drawing.Size(74, 20);
             this.rbVirman.TabIndex = 20;
+            this.rbVirman.TabStop = true;
             this.rbVirman.Text = "Virman";
             this.rbVirman.UseVisualStyleBackColor = true;
             // 
@@ -485,7 +422,7 @@
             this.gbVrstaRacuna.Controls.Add(this.txtBrojReklamiranog);
             this.gbVrstaRacuna.Controls.Add(this.rbReklamirani);
             this.gbVrstaRacuna.Controls.Add(this.rbFiskalni);
-            this.gbVrstaRacuna.Location = new System.Drawing.Point(12, 280);
+            this.gbVrstaRacuna.Location = new System.Drawing.Point(12, 251);
             this.gbVrstaRacuna.Name = "gbVrstaRacuna";
             this.gbVrstaRacuna.Size = new System.Drawing.Size(362, 68);
             this.gbVrstaRacuna.TabIndex = 27;
@@ -528,7 +465,7 @@
             // 
             // btnCancle
             // 
-            this.btnCancle.Location = new System.Drawing.Point(569, 354);
+            this.btnCancle.Location = new System.Drawing.Point(569, 326);
             this.btnCancle.Name = "btnCancle";
             this.btnCancle.Size = new System.Drawing.Size(130, 46);
             this.btnCancle.TabIndex = 29;
@@ -538,7 +475,7 @@
             // 
             // btnFiskalizuj
             // 
-            this.btnFiskalizuj.Location = new System.Drawing.Point(12, 354);
+            this.btnFiskalizuj.Location = new System.Drawing.Point(12, 325);
             this.btnFiskalizuj.Name = "btnFiskalizuj";
             this.btnFiskalizuj.Size = new System.Drawing.Size(130, 46);
             this.btnFiskalizuj.TabIndex = 28;
@@ -546,11 +483,22 @@
             this.btnFiskalizuj.UseVisualStyleBackColor = true;
             this.btnFiskalizuj.Click += new System.EventHandler(this.btnFiskalizuj_Click);
             // 
+            // btnPrintA4
+            // 
+            this.btnPrintA4.Location = new System.Drawing.Point(433, 326);
+            this.btnPrintA4.Name = "btnPrintA4";
+            this.btnPrintA4.Size = new System.Drawing.Size(130, 46);
+            this.btnPrintA4.TabIndex = 30;
+            this.btnPrintA4.Text = "A4";
+            this.btnPrintA4.UseVisualStyleBackColor = true;
+            this.btnPrintA4.Click += new System.EventHandler(this.btnPrintA4_Click);
+            // 
             // frmMainFiskalni
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(713, 414);
+            this.ClientSize = new System.Drawing.Size(713, 383);
+            this.Controls.Add(this.btnPrintA4);
             this.Controls.Add(this.btnCancle);
             this.Controls.Add(this.btnFiskalizuj);
             this.Controls.Add(this.gbVrstaRacuna);
@@ -560,6 +508,7 @@
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
             this.ForeColor = System.Drawing.Color.Navy;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmMainFiskalni";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -582,30 +531,22 @@
         #endregion
 
         private System.Windows.Forms.GroupBox gbArtikal;
-        private System.Windows.Forms.TextBox txtNapomena;
-        private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox txtBrojRacuna;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox txtKolicina;
-        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtIznos;
-        private System.Windows.Forms.TextBox txtPLU;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.TextBox txtRabat;
         private System.Windows.Forms.TextBox txtNaziv;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox txtMjera;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.GroupBox gbKupac;
         private System.Windows.Forms.RadioButton rbNemaKupac;
         private System.Windows.Forms.RadioButton rbImaKupac;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox txtIDbroj;
-        private System.Windows.Forms.TextBox txtPDVbroj;
         private System.Windows.Forms.TextBox txtPostanski;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TextBox txtAdresa;
@@ -627,6 +568,9 @@
         private System.Windows.Forms.RadioButton rbPdvK;
         private System.Windows.Forms.RadioButton rbPdvE;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox txtFiskalniBr;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button btnPrintA4;
     }
 }
 
