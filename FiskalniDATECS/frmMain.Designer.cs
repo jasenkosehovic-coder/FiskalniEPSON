@@ -70,6 +70,7 @@
             this.btnCancle = new System.Windows.Forms.Button();
             this.btnFiskalizuj = new System.Windows.Forms.Button();
             this.btnPrintA4 = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
             this.gbArtikal.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.gbKupac.SuspendLayout();
@@ -79,6 +80,7 @@
             // 
             // gbArtikal
             // 
+            this.gbArtikal.Controls.Add(this.label3);
             this.gbArtikal.Controls.Add(this.txtFiskalniBr);
             this.gbArtikal.Controls.Add(this.label1);
             this.gbArtikal.Controls.Add(this.groupBox1);
@@ -479,7 +481,7 @@
             this.btnFiskalizuj.Name = "btnFiskalizuj";
             this.btnFiskalizuj.Size = new System.Drawing.Size(130, 46);
             this.btnFiskalizuj.TabIndex = 28;
-            this.btnFiskalizuj.Text = "OK";
+            this.btnFiskalizuj.Text = "Print";
             this.btnFiskalizuj.UseVisualStyleBackColor = true;
             this.btnFiskalizuj.Click += new System.EventHandler(this.btnFiskalizuj_Click);
             // 
@@ -492,6 +494,15 @@
             this.btnPrintA4.Text = "A4";
             this.btnPrintA4.UseVisualStyleBackColor = true;
             this.btnPrintA4.Click += new System.EventHandler(this.btnPrintA4_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(203, 145);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(34, 16);
+            this.label3.TabIndex = 23;
+            this.label3.Text = "(+1)";
             // 
             // frmMainFiskalni
             // 
@@ -571,6 +582,7 @@
         private System.Windows.Forms.TextBox txtFiskalniBr;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnPrintA4;
+        private System.Windows.Forms.Label label3;
     }
 }
 

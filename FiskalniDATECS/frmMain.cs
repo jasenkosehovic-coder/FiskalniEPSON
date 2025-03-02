@@ -19,7 +19,17 @@ namespace FiskalniDATECS
         private void frmMainFiskalni_Load(object sender, EventArgs e)
         {
             txtIznos.Select();
+            txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna.ToString();
+            txtFiskalniBr.Text = FiskalniEPSON.Properties.Settings.Default.BrojFiskalni.ToString();
+            txtBrojReklamiranog.Text = FiskalniEPSON.Properties.Settings.Default.BrojReklamirani.ToString();
+
             txtNaziv.Text = txtBrojRacuna.Text + "-" + DateTime.Now.Year.ToString();
+
+            txtNazivKupca.Text = FiskalniEPSON.Properties.Settings.Default.KupacNaziv.ToString();
+            txtGrad.Text = FiskalniEPSON.Properties.Settings.Default.KupacGrad.ToString();
+            txtAdresa.Text = FiskalniEPSON.Properties.Settings.Default.KupacAdresa.ToString();
+            txtPostanski.Text = FiskalniEPSON.Properties.Settings.Default.KupacZip.ToString();
+            txtIDbroj.Text = FiskalniEPSON.Properties.Settings.Default.KupacId.ToString();
         }
 
         private void btnCancle_Click(object sender, EventArgs e)
@@ -29,7 +39,7 @@ namespace FiskalniDATECS
 
         private void btnFiskalizuj_Click(object sender, EventArgs e)
         {
-            if (txtIznos.Text == "" || txtBrojRacuna.Text == "")
+            if (txtIznos.Text == "" || txtBrojRacuna.Text == "" || txtNaziv.Text == "")
             {
                 MessageBox.Show("Iznos ili broj računa nije unesen.", "Upozorenje!!!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtIznos.Focus();
@@ -54,16 +64,17 @@ namespace FiskalniDATECS
                 {
                     Directory.CreateDirectory(@"c:\ELink 2.0\Odgovor");
                 }
-
-                string stringFiskalniLocal = @"c:\ELink 2.0\racun_" + txtBrojRacuna.Text + ".eln";
-                string filePathIzvrsni = @"c:\ELink 2.0\Temp\racun_" + txtBrojRacuna.Text + ".eln";
-                string filePathOdgovor = @"c:\ELink 2.0\Odgovor\racun_" + txtBrojRacuna.Text + ".eln";
+                int brojRacuna = int.Parse(txtBrojRacuna.Text.Trim());
+                brojRacuna++;
+                string stringFiskalniLocal = @"c:\ELink 2.0\racun_" + brojRacuna + ".eln";
+                string filePathIzvrsni = @"c:\ELink 2.0\Temp\racun_" + brojRacuna + ".eln";
+                string filePathOdgovor = @"c:\ELink 2.0\Odgovor\racun_" + brojRacuna + ".eln";
 
                 encOutput = Encoding.BigEndianUnicode;
                 SW = new StreamWriter(stringFiskalniLocal, false, encOutput);
 
                 //dodavanje footera
-                SW.WriteLine("J,1,______,_,__;Operater: " + "Admin" + ";Broj Racuna: " + txtBrojRacuna.Text + "-" + DateTime.Now.Year.ToString() + ";Kasa: " + "1" + ";HVALA;");
+                SW.WriteLine("J,1,______,_,__;Operater: " + "Admin" + ";Broj Racuna: " + brojRacuna + "-" + DateTime.Now.Year.ToString() + ";Kasa: " + "1" + ";HVALA;");
                 //otvaranje računa
                 if (rbFiskalni.Checked == true)
                 {
@@ -85,11 +96,11 @@ namespace FiskalniDATECS
 
                 if (popust > 0)
                 {
-                    SW.WriteLine("S,1,______,_,__;+;" + txtNaziv.Text.Trim().Replace('/', '-').Replace(';', ',') + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + txtBrojRacuna.Text + ";-" + popust.ToString().Replace(",", ".") + ";");
+                    SW.WriteLine("S,1,______,_,__;+;" + brojRacuna + "-" + DateTime.Now.Year.ToString() + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";-" + popust.ToString().Replace(",", ".") + ";");
                 }
                 else
                 {
-                    SW.WriteLine("S,1,______,_,__;+;" + txtNaziv.Text.Trim().Replace('/', '-').Replace(';', ',') + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + txtBrojRacuna.Text + ";;");
+                    SW.WriteLine("S,1,______,_,__;+;" + brojRacuna + "-" + DateTime.Now.Year.ToString() + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";;");
                 }
 
                 string kupac = "";
@@ -185,15 +196,26 @@ namespace FiskalniDATECS
                         }
                     }
 
-                    if (lastLine.Contains("RF:") || lastLine.Contains("BF:"))
+                    if (lastLine.Contains("BF:"))
                     {
                         int brojFisk = 0;
                         string[] fiskBroj = lastLine.Split(':');
-
                         int.TryParse(fiskBroj[1], out brojFisk);
-
                         file.Close();
-                        MessageBox.Show("Račun: " + lastLine, "Uspješno!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        FiskalniEPSON.Properties.Settings.Default.BrojRacuna = brojRacuna;
+                        FiskalniEPSON.Properties.Settings.Default.BrojFiskalni = brojFisk;
+                        FiskalniEPSON.Properties.Settings.Default.Save();
+                        MessageBox.Show("Fiskalni račun: " + brojFisk, "Uspješno!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else if (lastLine.Contains("RF:"))
+                    {
+                        int brojFisk = 0;
+                        string[] fiskBroj = lastLine.Split(':');
+                        int.TryParse(fiskBroj[1], out brojFisk);
+                        file.Close();
+                        FiskalniEPSON.Properties.Settings.Default.BrojReklamirani = brojFisk;
+                        FiskalniEPSON.Properties.Settings.Default.Save();
+                        MessageBox.Show("Reklamirani račun: " + brojFisk, "Uspješno!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
                     {
@@ -201,6 +223,13 @@ namespace FiskalniDATECS
                         MessageBox.Show("Došlo je do greške: \n" + lastLine + "", "Greška!!!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         file.Close();
                     }
+                    FiskalniEPSON.Properties.Settings.Default.KupacNaziv = txtNazivKupca.Text;
+                    FiskalniEPSON.Properties.Settings.Default.KupacGrad = txtGrad.Text;
+                    FiskalniEPSON.Properties.Settings.Default.KupacAdresa = txtAdresa.Text;
+                    FiskalniEPSON.Properties.Settings.Default.KupacZip = txtPostanski.Text;
+                    FiskalniEPSON.Properties.Settings.Default.KupacId = txtIDbroj.Text;
+                    FiskalniEPSON.Properties.Settings.Default.Save();
+                    frmMainFiskalni_Load(sender, e);
                 }
                 else
                 {

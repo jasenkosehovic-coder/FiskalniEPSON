@@ -22,5 +22,101 @@ namespace FiskalniEPSON.Properties {
                 return defaultInstance;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int BrojRacuna {
+            get {
+                return ((int)(this["BrojRacuna"]));
+            }
+            set {
+                this["BrojRacuna"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int BrojFiskalni {
+            get {
+                return ((int)(this["BrojFiskalni"]));
+            }
+            set {
+                this["BrojFiskalni"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int BrojReklamirani {
+            get {
+                return ((int)(this["BrojReklamirani"]));
+            }
+            set {
+                this["BrojReklamirani"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KupacNaziv {
+            get {
+                return ((string)(this["KupacNaziv"]));
+            }
+            set {
+                this["KupacNaziv"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KupacGrad {
+            get {
+                return ((string)(this["KupacGrad"]));
+            }
+            set {
+                this["KupacGrad"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KupacAdresa {
+            get {
+                return ((string)(this["KupacAdresa"]));
+            }
+            set {
+                this["KupacAdresa"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KupacZip {
+            get {
+                return ((string)(this["KupacZip"]));
+            }
+            set {
+                this["KupacZip"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string KupacId {
+            get {
+                return ((string)(this["KupacId"]));
+            }
+            set {
+                this["KupacId"] = value;
+            }
+        }
     }
 }
