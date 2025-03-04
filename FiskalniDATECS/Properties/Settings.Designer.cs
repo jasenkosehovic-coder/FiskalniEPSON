@@ -118,5 +118,17 @@ namespace FiskalniEPSON.Properties {
                 this["KupacId"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("1")]
+        public int BrojPonude {
+            get {
+                return ((int)(this["BrojPonude"]));
+            }
+            set {
+                this["BrojPonude"] = value;
+            }
+        }
     }
 }

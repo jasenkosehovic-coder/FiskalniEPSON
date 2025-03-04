@@ -39,6 +39,12 @@ namespace FiskalniDATECS
 
         private void btnFiskalizuj_Click(object sender, EventArgs e)
         {
+            if (rbPonuda.Checked == true)
+            {
+                MessageBox.Show("Ne mozete fiskalizirati ponudu!", "Upozorenje!!!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                rbPonuda.Focus();
+                return;
+            }
             if (txtIznos.Text == "" || txtBrojRacuna.Text == "" || txtNaziv.Text == "")
             {
                 MessageBox.Show("Iznos ili broj računa nije unesen.", "Upozorenje!!!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -248,7 +254,23 @@ namespace FiskalniDATECS
 
         private void btnPrintA4_Click(object sender, EventArgs e)
         {
+            if (rbRacun.Checked == true) {
+            }
+            else
+            {
 
+            }
+
+        }
+
+        private void rbPonuda_CheckedChanged(object sender, EventArgs e)
+        {
+            txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojPonude + "-" + DateTime.Now.Year.ToString();
+        }
+
+        private void rbRacun_CheckedChanged(object sender, EventArgs e)
+        {
+            txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna + "-" + DateTime.Now.Year.ToString();
         }
     }
 }

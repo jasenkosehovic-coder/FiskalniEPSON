@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMainFiskalni));
             this.gbArtikal = new System.Windows.Forms.GroupBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.txtFiskalniBr = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
@@ -70,16 +71,20 @@
             this.btnCancle = new System.Windows.Forms.Button();
             this.btnFiskalizuj = new System.Windows.Forms.Button();
             this.btnPrintA4 = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.rbPonuda = new System.Windows.Forms.RadioButton();
+            this.rbRacun = new System.Windows.Forms.RadioButton();
             this.gbArtikal.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.gbKupac.SuspendLayout();
             this.gbNacinPlacanja.SuspendLayout();
             this.gbVrstaRacuna.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // gbArtikal
             // 
+            this.gbArtikal.Controls.Add(this.groupBox2);
             this.gbArtikal.Controls.Add(this.label3);
             this.gbArtikal.Controls.Add(this.txtFiskalniBr);
             this.gbArtikal.Controls.Add(this.label1);
@@ -100,6 +105,15 @@
             this.gbArtikal.TabIndex = 24;
             this.gbArtikal.TabStop = false;
             this.gbArtikal.Text = "Artikal";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(203, 145);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(34, 16);
+            this.label3.TabIndex = 23;
+            this.label3.Text = "(+1)";
             // 
             // txtFiskalniBr
             // 
@@ -481,7 +495,7 @@
             this.btnFiskalizuj.Name = "btnFiskalizuj";
             this.btnFiskalizuj.Size = new System.Drawing.Size(130, 46);
             this.btnFiskalizuj.TabIndex = 28;
-            this.btnFiskalizuj.Text = "Print";
+            this.btnFiskalizuj.Text = "Fiskaliziraj";
             this.btnFiskalizuj.UseVisualStyleBackColor = true;
             this.btnFiskalizuj.Click += new System.EventHandler(this.btnFiskalizuj_Click);
             // 
@@ -495,14 +509,40 @@
             this.btnPrintA4.UseVisualStyleBackColor = true;
             this.btnPrintA4.Click += new System.EventHandler(this.btnPrintA4_Click);
             // 
-            // label3
+            // groupBox2
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(203, 145);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(34, 16);
-            this.label3.TabIndex = 23;
-            this.label3.Text = "(+1)";
+            this.groupBox2.Controls.Add(this.rbPonuda);
+            this.groupBox2.Controls.Add(this.rbRacun);
+            this.groupBox2.Location = new System.Drawing.Point(241, 53);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(115, 80);
+            this.groupBox2.TabIndex = 21;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Racun/Ponuda";
+            // 
+            // rbPonuda
+            // 
+            this.rbPonuda.AutoSize = true;
+            this.rbPonuda.Location = new System.Drawing.Point(7, 47);
+            this.rbPonuda.Name = "rbPonuda";
+            this.rbPonuda.Size = new System.Drawing.Size(79, 20);
+            this.rbPonuda.TabIndex = 19;
+            this.rbPonuda.Text = "Ponuda";
+            this.rbPonuda.UseVisualStyleBackColor = true;
+            this.rbPonuda.CheckedChanged += new System.EventHandler(this.rbPonuda_CheckedChanged);
+            // 
+            // rbRacun
+            // 
+            this.rbRacun.AutoSize = true;
+            this.rbRacun.Checked = true;
+            this.rbRacun.Location = new System.Drawing.Point(7, 22);
+            this.rbRacun.Name = "rbRacun";
+            this.rbRacun.Size = new System.Drawing.Size(70, 20);
+            this.rbRacun.TabIndex = 18;
+            this.rbRacun.TabStop = true;
+            this.rbRacun.Text = "Racun";
+            this.rbRacun.UseVisualStyleBackColor = true;
+            this.rbRacun.CheckedChanged += new System.EventHandler(this.rbRacun_CheckedChanged);
             // 
             // frmMainFiskalni
             // 
@@ -535,6 +575,8 @@
             this.gbNacinPlacanja.PerformLayout();
             this.gbVrstaRacuna.ResumeLayout(false);
             this.gbVrstaRacuna.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -583,6 +625,9 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Button btnPrintA4;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.RadioButton rbPonuda;
+        private System.Windows.Forms.RadioButton rbRacun;
     }
 }
 
