@@ -95,10 +95,6 @@ namespace FiskalniDATECS
                 decimal kol = decimal.Parse(txtKolicina.Text.Trim());
                 decimal popust = decimal.Parse(txtRabat.Text.Trim());
                 string stopaPdv = "E";
-                if (rbPdvK.Checked == true)
-                {
-                    stopaPdv = "K";
-                }
 
                 if (popust > 0)
                 {
@@ -254,23 +250,39 @@ namespace FiskalniDATECS
 
         private void btnPrintA4_Click(object sender, EventArgs e)
         {
-            if (rbRacun.Checked == true) {
+            if (rbReklamirani.Checked == true)
+            {
+            }
+            else if (rbPonuda.Checked == true)
+            {
             }
             else
             {
-
             }
-
         }
 
         private void rbPonuda_CheckedChanged(object sender, EventArgs e)
         {
             txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojPonude + "-" + DateTime.Now.Year.ToString();
+            txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojPonude.ToString();
         }
 
         private void rbRacun_CheckedChanged(object sender, EventArgs e)
         {
             txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna + "-" + DateTime.Now.Year.ToString();
+            txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna.ToString();
+        }
+
+        private void rbReklamirani_CheckedChanged(object sender, EventArgs e)
+        {
+            txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojReklamirani + "-" + DateTime.Now.Year.ToString();
+            txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojReklamirani.ToString();
+        }
+
+        private void rbFiskalni_CheckedChanged(object sender, EventArgs e)
+        {
+            txtNaziv.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna + "-" + DateTime.Now.Year.ToString();
+            txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna.ToString();
         }
     }
 }
