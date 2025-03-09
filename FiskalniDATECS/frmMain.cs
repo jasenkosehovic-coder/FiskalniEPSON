@@ -26,7 +26,7 @@ namespace FiskalniDATECS
             txtBrojRacuna.Text = FiskalniEPSON.Properties.Settings.Default.BrojRacuna.ToString();
             txtFiskalniBr.Text = FiskalniEPSON.Properties.Settings.Default.BrojFiskalni.ToString();
             txtBrojReklamiranog.Text = FiskalniEPSON.Properties.Settings.Default.BrojReklamirani.ToString();
-
+            dtpDatum.Value = DateTime.Now;
             txtNazivFisk.Text = txtBrojRacuna.Text + "-" + year;
 
             txtNazivKupca.Text = FiskalniEPSON.Properties.Settings.Default.KupacNaziv.ToString();
@@ -59,32 +59,27 @@ namespace FiskalniDATECS
             try
             {
                 this.Cursor = Cursors.WaitCursor;
+                string direktoriji = txtDirektoriji.Text.Trim();
 
-                if (!Directory.Exists(@"c:\ELink 2.0"))
+                if (!Directory.Exists(@direktoriji + @"\Temp"))
                 {
-                    Directory.CreateDirectory(@"c:\ELink 2.0");
+                    Directory.CreateDirectory(@direktoriji + @"\Temp");
                 }
 
-                if (!Directory.Exists(@"c:\ELink 2.0\Temp"))
+                if (!Directory.Exists(@direktoriji + @"\Odgovor"))
                 {
-                    Directory.CreateDirectory(@"c:\ELink 2.0\Temp");
-                }
-
-                if (!Directory.Exists(@"c:\ELink 2.0\Odgovor"))
-                {
-                    Directory.CreateDirectory(@"c:\ELink 2.0\Odgovor");
+                    Directory.CreateDirectory(@direktoriji + @"\Odgovor");
                 }
                 int brojRacuna = int.Parse(txtBrojRacuna.Text.Trim());
                 
-                string stringFiskalniLocal = @"c:\ELink 2.0\racun_" + brojRacuna + ".eln";
-                string filePathIzvrsni = @"c:\ELink 2.0\Temp\racun_" + brojRacuna + ".eln";
-                string filePathOdgovor = @"c:\ELink 2.0\Odgovor\racun_" + brojRacuna + ".eln";
+                string stringFiskalniLocal = @direktoriji + @"\racun_" + brojRacuna + ".eln";
+                string filePathIzvrsni = @direktoriji + @"\Temp\racun_" + brojRacuna + ".eln";
+                string filePathOdgovor = @direktoriji + @"\Odgovor\racun_" + brojRacuna + ".eln";
 
                 encOutput = Encoding.BigEndianUnicode;
                 SW = new StreamWriter(stringFiskalniLocal, false, encOutput);
 
                 //dodavanje footera
-                SW.WriteLine("J,1,______,_,__;Operater: " + "Admin" + ";Broj Racuna: " + brojRacuna + "-" + year + ";Kasa: " + "1" + ";HVALA;");
                 //otvaranje računa
                 if (rbFiskalni.Checked == true)
                 {
@@ -95,18 +90,35 @@ namespace FiskalniDATECS
                     SW.WriteLine("K,1,______,_,__;" + txtBrojReklamiranog.Text.Trim() + ";");
                 }
 
+                decimal popust = decimal.Parse(txtRabat.Text.Trim());
                 decimal MPCzaok = decimal.Parse(txtIznos.Text.Trim());
                 decimal kol = decimal.Parse(txtKolicina.Text.Trim());
-                decimal popust = decimal.Parse(txtRabat.Text.Trim());
-                string stopaPdv = "E";
+
+                string stopaPdv = "";
+                if (rbStopaA.Checked == true)
+                {
+                    stopaPdv = "A";
+                }
+                if (rbStopaE.Checked == true)
+                {
+                    stopaPdv = "E";
+                }
+                if (rbStopaJ.Checked == true)
+                {
+                    stopaPdv = "J";
+                }
+                if (rbStopaK.Checked == true)
+                {
+                    stopaPdv = "K";
+                }
 
                 if (popust > 0)
                 {
-                    SW.WriteLine("S,1,______,_,__;+;" + brojRacuna + "-" + year + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";-" + popust.ToString().Replace(",", ".") + ";");
+                    SW.WriteLine("S,1,______,_,__;+;" + txtNazivFisk.Text + ";" + String.Format("{0:0.00}", MPCzaok).Replace(",", ".") + ";" + kol.ToString().Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";-" + popust.ToString().Replace(",", ".") + ";");
                 }
                 else
                 {
-                    SW.WriteLine("S,1,______,_,__;+;" + brojRacuna + "-" + year + ";" + MPCzaok.ToString().Replace(",", ".") + ";" + String.Format("{0:0.000}", kol).Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";;");
+                    SW.WriteLine("S,1,______,_,__;+;" + txtNazivFisk.Text + ";" + String.Format("{0:0.00}", MPCzaok).Replace(",", ".") + ";" + kol.ToString().Replace(",", ".") + ";" + stopaPdv + ";0;" + brojRacuna + ";");
                 }
 
                 string kupac = "";
@@ -168,13 +180,12 @@ namespace FiskalniDATECS
                     nacinPlacanja = "C";
                 }
                 SW.WriteLine("T,1,______,_,__;" + nacinPlacanja + ";" + kupac);
-                SW.WriteLine("O,1,______,_,__;");
                 SW.Close();
 
                 if (File.Exists(stringFiskalniLocal))
                 {
                     File.Move(stringFiskalniLocal, filePathIzvrsni);
-                    System.Threading.Thread.Sleep(3000);
+                    System.Threading.Thread.Sleep(1500);
                     this.Cursor = Cursors.Default;
                 }
                 else
@@ -210,7 +221,7 @@ namespace FiskalniDATECS
                         file.Close();
                         FiskalniEPSON.Properties.Settings.Default.BrojRacuna = ++brojRacuna;
                         FiskalniEPSON.Properties.Settings.Default.BrojFiskalni = brojFisk;
-                        FiskalniEPSON.Properties.Settings.Default.Save();
+                        txtFiskalniBr.Text = brojFisk.ToString();
                         MessageBox.Show("Fiskalni račun: " + brojFisk, "Uspješno!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else if (lastLine.Contains("RF:"))
@@ -220,7 +231,6 @@ namespace FiskalniDATECS
                         int.TryParse(fiskBroj[1], out brojFisk);
                         file.Close();
                         FiskalniEPSON.Properties.Settings.Default.BrojReklamirani = brojFisk;
-                        FiskalniEPSON.Properties.Settings.Default.Save();
                         MessageBox.Show("Reklamirani račun: " + brojFisk, "Uspješno!!!", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                     else
@@ -235,6 +245,7 @@ namespace FiskalniDATECS
                     FiskalniEPSON.Properties.Settings.Default.KupacZip = txtPostanski.Text;
                     FiskalniEPSON.Properties.Settings.Default.KupacId = txtIDbroj.Text;
                     FiskalniEPSON.Properties.Settings.Default.Save();
+                    btnPrintA4_Click(sender, e);
                     frmMainFiskalni_Load(sender, e);
                 }
                 else
@@ -243,8 +254,7 @@ namespace FiskalniDATECS
                     this.Cursor = Cursors.Default;
                     MessageBox.Show("Datoteka odgovor nije ispravan ili ne postoji.\nProvjerite da li je uključen fiskalni printer!!!", "Greška!!!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-            }
-            
+            }            
             catch (Exception ex)
             {
                 this.Cursor = Cursors.Default;
@@ -254,15 +264,16 @@ namespace FiskalniDATECS
 
         private void btnPrintA4_Click(object sender, EventArgs e)
         {
-            if (txtIznos.Text == "" || txtBrojRacuna.Text == "" || txtNazivFisk.Text == "")
+            if (txtIznos.Text == "" || txtBrojRacuna.Text == "" || txtNazivFisk.Text == "" || txtIDbroj.Text == "")
             {
-                MessageBox.Show("Iznos ili broj računa nije unesen.", "Upozorenje!!!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Iznos, broj, id nije unesen.", "Upozorenje!!!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtIznos.Focus();
                 return;
             }
             ReportDocument cryRpt = new ReportDocument();
             string reportPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "faktura.rpt");
-            string path = @"c:\ELink 2.0\Racuni\";
+            string direktoriji = txtDirektoriji.Text.Trim();
+            string path = @direktoriji + @"\Racuni\";
 
             ParameterFields paramFields = new ParameterFields();
             ParameterField paramField1 = new ParameterField();
@@ -353,9 +364,17 @@ namespace FiskalniDATECS
             paramField10.CurrentValues.Add(paramValue10);
             paramFields.Add(paramField10);
 
+            ParameterField paramField14 = new ParameterField();
+            ParameterDiscreteValue paramValue14 = new ParameterDiscreteValue();
+
+            paramField14.Name = "datum";
+            paramValue14.Value = dtpDatum.Value;
+            paramField14.CurrentValues.Add(paramValue14);
+            paramFields.Add(paramField14);
+
             if (rbReklamirani.Checked == true)
             {
-                path = @"c:\ELink 2.0\Reklamirani\";
+                path = @direktoriji + @"\Reklamirani\";
                 int broj = int.Parse(txtBrojReklamiranog.Text.Trim());
                 FiskalniEPSON.Properties.Settings.Default.BrojReklamirani = broj;
                 FiskalniEPSON.Properties.Settings.Default.Save();
@@ -378,12 +397,7 @@ namespace FiskalniDATECS
             }
             if (rbPonuda.Checked == true)
             {
-                path = @"c:\ELink 2.0\Ponude\";
-                int broj = int.Parse(txtBrojRacuna.Text.Trim());
-                broj++;
-                txtBrojRacuna.Text = broj.ToString();
-                FiskalniEPSON.Properties.Settings.Default.BrojPonude = broj;
-                FiskalniEPSON.Properties.Settings.Default.Save();
+                path = @direktoriji + @"\Ponude\";
                 reportPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ponuda.rpt");
             }
 
@@ -395,6 +409,14 @@ namespace FiskalniDATECS
             }
             reportForm.ShowReport(reportPath, paramFields, path + txtNazivFisk.Text + ".pdf");
             reportForm.Show();
+            if (rbPonuda.Checked == true)
+            {
+                int broj = int.Parse(txtBrojRacuna.Text.Trim());
+                broj++;
+                txtBrojRacuna.Text = broj.ToString();
+                FiskalniEPSON.Properties.Settings.Default.BrojPonude = broj;
+                FiskalniEPSON.Properties.Settings.Default.Save();
+            }
         }
 
         private void rbPonuda_CheckedChanged(object sender, EventArgs e)
