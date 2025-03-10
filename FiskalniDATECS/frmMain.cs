@@ -2,6 +2,7 @@
 using CrystalDecisions.Shared;
 using FiskalniEPSON;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
@@ -14,6 +15,7 @@ namespace FiskalniDATECS
         StreamWriter SW;
         Encoding encOutput = null;
         string year = DateTime.Now.Year.ToString();
+        List<Kupac> kupci;
 
         public frmMainFiskalni()
         {
@@ -28,12 +30,18 @@ namespace FiskalniDATECS
             txtBrojReklamiranog.Text = FiskalniEPSON.Properties.Settings.Default.BrojReklamirani.ToString();
             dtpDatum.Value = DateTime.Now;
             txtNazivFisk.Text = txtBrojRacuna.Text + "-" + year;
-
             txtNazivKupca.Text = FiskalniEPSON.Properties.Settings.Default.KupacNaziv.ToString();
             txtGrad.Text = FiskalniEPSON.Properties.Settings.Default.KupacGrad.ToString();
             txtAdresa.Text = FiskalniEPSON.Properties.Settings.Default.KupacAdresa.ToString();
             txtPostanski.Text = FiskalniEPSON.Properties.Settings.Default.KupacZip.ToString();
             txtIDbroj.Text = FiskalniEPSON.Properties.Settings.Default.KupacId.ToString();
+
+            string putanjaCSV = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "kupci.csv");
+            kupci = ucitajCSV(putanjaCSV);
+            cbKupac.DataSource = kupci;
+            cbKupac.DisplayMember = "Naziv";  // Prikazuje samo naziv u ComboBoxu
+            cbKupac.ValueMember = "IdBroj";   // Koristi id kao vrednost
+            cbKupac.SelectedIndex = -1;
         }
 
         private void btnCancle_Click(object sender, EventArgs e)
@@ -450,6 +458,40 @@ namespace FiskalniDATECS
         private void txtBrojRacuna_TextChanged(object sender, EventArgs e)
         {
             txtNazivFisk.Text = txtBrojRacuna.Text + "-" + year;
+        }
+
+        private List<Kupac> ucitajCSV(string putanja)
+        {
+            List<Kupac> podaci = new List<Kupac>();
+            foreach (var linija in File.ReadLines(putanja))
+            {
+                var delovi = linija.Split(';');
+                if (delovi.Length == 5) // Provjerava da li je linija validna
+                {
+                    podaci.Add(new Kupac
+                    {
+                        Naziv = delovi[0],
+                        Grad = delovi[1],
+                        Adresa = delovi[2],
+                        Zip = delovi[3],
+                        IdBroj = delovi[4]
+                    });
+                }
+            }
+            return podaci;
+        }
+
+        private void cbKupac_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cbKupac.SelectedItem != null)
+            {
+                Kupac odabraniPodatak = (Kupac)cbKupac.SelectedItem;
+                txtNazivKupca.Text = odabraniPodatak.Naziv;
+                txtGrad.Text = odabraniPodatak.Grad;
+                txtAdresa.Text = odabraniPodatak.Adresa;
+                txtPostanski.Text = odabraniPodatak.Zip;
+                txtIDbroj.Text = odabraniPodatak.IdBroj;
+            }
         }
     }
 }

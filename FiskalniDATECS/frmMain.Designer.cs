@@ -573,6 +573,7 @@
             this.cbKupac.Name = "cbKupac";
             this.cbKupac.Size = new System.Drawing.Size(235, 24);
             this.cbKupac.TabIndex = 11;
+            this.cbKupac.SelectedIndexChanged += new System.EventHandler(this.cbKupac_SelectedIndexChanged);
             // 
             // groupBox1
             // 
