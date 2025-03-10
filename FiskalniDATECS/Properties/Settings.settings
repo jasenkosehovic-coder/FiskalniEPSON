@@ -29,5 +29,8 @@
     <Setting Name="BrojPonude" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">1</Value>
     </Setting>
+    <Setting Name="Direktoriji" Type="System.String" Scope="User">
+      <Value Profile="(Default)">C:\ELink 2.0</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

@@ -130,5 +130,17 @@ namespace FiskalniEPSON.Properties {
                 this["BrojPonude"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("C:\\ELink 2.0")]
+        public string Direktoriji {
+            get {
+                return ((string)(this["Direktoriji"]));
+            }
+            set {
+                this["Direktoriji"] = value;
+            }
+        }
     }
 }

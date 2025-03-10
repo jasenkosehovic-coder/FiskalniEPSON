@@ -30,11 +30,13 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMainFiskalni));
             this.gbArtikal = new System.Windows.Forms.GroupBox();
+            this.dtpDatum = new System.Windows.Forms.DateTimePicker();
+            this.label3 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
-            this.txtUsluga = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.rbPonuda = new System.Windows.Forms.RadioButton();
             this.rbRacun = new System.Windows.Forms.RadioButton();
+            this.txtUsluga = new System.Windows.Forms.TextBox();
             this.txtFiskalniBr = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtBrojRacuna = new System.Windows.Forms.TextBox();
@@ -48,6 +50,8 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.gbKupac = new System.Windows.Forms.GroupBox();
+            this.cbKupac = new System.Windows.Forms.ComboBox();
+            this.label14 = new System.Windows.Forms.Label();
             this.rbNemaKupac = new System.Windows.Forms.RadioButton();
             this.rbImaKupac = new System.Windows.Forms.RadioButton();
             this.label8 = new System.Windows.Forms.Label();
@@ -72,10 +76,6 @@
             this.btnCancle = new System.Windows.Forms.Button();
             this.btnFiskalizuj = new System.Windows.Forms.Button();
             this.btnPrintA4 = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.dtpDatum = new System.Windows.Forms.DateTimePicker();
-            this.label14 = new System.Windows.Forms.Label();
-            this.cbKupac = new System.Windows.Forms.ComboBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.rbStopaA = new System.Windows.Forms.RadioButton();
             this.rbStopaJ = new System.Windows.Forms.RadioButton();
@@ -117,6 +117,25 @@
             this.gbArtikal.TabStop = false;
             this.gbArtikal.Text = "Artikal";
             // 
+            // dtpDatum
+            // 
+            this.dtpDatum.CustomFormat = "dd.MM.yyyy.";
+            this.dtpDatum.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDatum.Location = new System.Drawing.Point(116, 96);
+            this.dtpDatum.Name = "dtpDatum";
+            this.dtpDatum.Size = new System.Drawing.Size(126, 22);
+            this.dtpDatum.TabIndex = 27;
+            this.dtpDatum.Value = new System.DateTime(2025, 3, 9, 0, 0, 0, 0);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(56, 98);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(56, 16);
+            this.label3.TabIndex = 26;
+            this.label3.Text = "Datum:";
+            // 
             // label10
             // 
             this.label10.AutoSize = true;
@@ -125,17 +144,6 @@
             this.label10.Size = new System.Drawing.Size(61, 16);
             this.label10.TabIndex = 24;
             this.label10.Text = "Usluga:";
-            // 
-            // txtUsluga
-            // 
-            this.txtUsluga.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.txtUsluga.Location = new System.Drawing.Point(11, 47);
-            this.txtUsluga.MaxLength = 255;
-            this.txtUsluga.Multiline = true;
-            this.txtUsluga.Name = "txtUsluga";
-            this.txtUsluga.Size = new System.Drawing.Size(345, 40);
-            this.txtUsluga.TabIndex = 25;
-            this.txtUsluga.Text = "Usluga ";
             // 
             // groupBox2
             // 
@@ -171,6 +179,17 @@
             this.rbRacun.Text = "Racun";
             this.rbRacun.UseVisualStyleBackColor = true;
             this.rbRacun.CheckedChanged += new System.EventHandler(this.rbRacun_CheckedChanged);
+            // 
+            // txtUsluga
+            // 
+            this.txtUsluga.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
+            this.txtUsluga.Location = new System.Drawing.Point(11, 47);
+            this.txtUsluga.MaxLength = 255;
+            this.txtUsluga.Multiline = true;
+            this.txtUsluga.Name = "txtUsluga";
+            this.txtUsluga.Size = new System.Drawing.Size(345, 40);
+            this.txtUsluga.TabIndex = 25;
+            this.txtUsluga.Text = "Usluge IT podrške";
             // 
             // txtFiskalniBr
             // 
@@ -298,25 +317,43 @@
             this.gbKupac.TabStop = false;
             this.gbKupac.Text = "Komitent";
             // 
+            // cbKupac
+            // 
+            this.cbKupac.FormattingEnabled = true;
+            this.cbKupac.Location = new System.Drawing.Point(78, 59);
+            this.cbKupac.Name = "cbKupac";
+            this.cbKupac.Size = new System.Drawing.Size(235, 24);
+            this.cbKupac.TabIndex = 11;
+            this.cbKupac.SelectedIndexChanged += new System.EventHandler(this.cbKupac_SelectedIndexChanged);
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Location = new System.Drawing.Point(21, 62);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(55, 16);
+            this.label14.TabIndex = 10;
+            this.label14.Text = "Kupac:";
+            // 
             // rbNemaKupac
             // 
             this.rbNemaKupac.AutoSize = true;
-            this.rbNemaKupac.Checked = true;
             this.rbNemaKupac.Location = new System.Drawing.Point(140, 29);
             this.rbNemaKupac.Name = "rbNemaKupac";
             this.rbNemaKupac.Size = new System.Drawing.Size(175, 20);
             this.rbNemaKupac.TabIndex = 9;
-            this.rbNemaKupac.TabStop = true;
             this.rbNemaKupac.Text = "Nema kupaca na fisk.";
             this.rbNemaKupac.UseVisualStyleBackColor = true;
             // 
             // rbImaKupac
             // 
             this.rbImaKupac.AutoSize = true;
+            this.rbImaKupac.Checked = true;
             this.rbImaKupac.Location = new System.Drawing.Point(27, 29);
             this.rbImaKupac.Name = "rbImaKupac";
             this.rbImaKupac.Size = new System.Drawing.Size(97, 20);
             this.rbImaKupac.TabIndex = 8;
+            this.rbImaKupac.TabStop = true;
             this.rbImaKupac.Text = "Ima kupac";
             this.rbImaKupac.UseVisualStyleBackColor = true;
             // 
@@ -538,43 +575,6 @@
             this.btnPrintA4.UseVisualStyleBackColor = true;
             this.btnPrintA4.Click += new System.EventHandler(this.btnPrintA4_Click);
             // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(56, 98);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(56, 16);
-            this.label3.TabIndex = 26;
-            this.label3.Text = "Datum:";
-            // 
-            // dtpDatum
-            // 
-            this.dtpDatum.CustomFormat = "dd.MM.yyyy.";
-            this.dtpDatum.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDatum.Location = new System.Drawing.Point(116, 96);
-            this.dtpDatum.Name = "dtpDatum";
-            this.dtpDatum.Size = new System.Drawing.Size(126, 22);
-            this.dtpDatum.TabIndex = 27;
-            this.dtpDatum.Value = new System.DateTime(2025, 3, 9, 0, 0, 0, 0);
-            // 
-            // label14
-            // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(21, 62);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(55, 16);
-            this.label14.TabIndex = 10;
-            this.label14.Text = "Kupac:";
-            // 
-            // cbKupac
-            // 
-            this.cbKupac.FormattingEnabled = true;
-            this.cbKupac.Location = new System.Drawing.Point(78, 59);
-            this.cbKupac.Name = "cbKupac";
-            this.cbKupac.Size = new System.Drawing.Size(235, 24);
-            this.cbKupac.TabIndex = 11;
-            this.cbKupac.SelectedIndexChanged += new System.EventHandler(this.cbKupac_SelectedIndexChanged);
-            // 
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.rbStopaA);
@@ -649,6 +649,7 @@
             this.txtDirektoriji.Size = new System.Drawing.Size(319, 22);
             this.txtDirektoriji.TabIndex = 13;
             this.txtDirektoriji.Text = "C:\\ELink 2.0";
+            this.txtDirektoriji.TextChanged += new System.EventHandler(this.txtDirektoriji_TextChanged);
             // 
             // frmMainFiskalni
             // 

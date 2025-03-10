@@ -13,5 +13,6 @@ namespace FiskalniEPSON
         public string Adresa { get; set; }
         public string Zip { get; set; }
         public string IdBroj { get; set; }
+        public string Cijena { get; set; }
     }
 }

@@ -35,7 +35,7 @@ namespace FiskalniDATECS
             txtAdresa.Text = FiskalniEPSON.Properties.Settings.Default.KupacAdresa.ToString();
             txtPostanski.Text = FiskalniEPSON.Properties.Settings.Default.KupacZip.ToString();
             txtIDbroj.Text = FiskalniEPSON.Properties.Settings.Default.KupacId.ToString();
-
+            txtDirektoriji.Text = FiskalniEPSON.Properties.Settings.Default.Direktoriji;
             string putanjaCSV = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "kupci.csv");
             kupci = ucitajCSV(putanjaCSV);
             cbKupac.DataSource = kupci;
@@ -466,7 +466,7 @@ namespace FiskalniDATECS
             foreach (var linija in File.ReadLines(putanja))
             {
                 var delovi = linija.Split(';');
-                if (delovi.Length == 5) // Provjerava da li je linija validna
+                if (delovi.Length > 4) // Provjerava da li je linija validna
                 {
                     podaci.Add(new Kupac
                     {
@@ -474,7 +474,8 @@ namespace FiskalniDATECS
                         Grad = delovi[1],
                         Adresa = delovi[2],
                         Zip = delovi[3],
-                        IdBroj = delovi[4]
+                        IdBroj = delovi[4],
+                        Cijena = delovi[5]
                     });
                 }
             }
@@ -491,7 +492,14 @@ namespace FiskalniDATECS
                 txtAdresa.Text = odabraniPodatak.Adresa;
                 txtPostanski.Text = odabraniPodatak.Zip;
                 txtIDbroj.Text = odabraniPodatak.IdBroj;
+                txtIznos.Text = odabraniPodatak.Cijena;
             }
+        }
+
+        private void txtDirektoriji_TextChanged(object sender, EventArgs e)
+        {
+            FiskalniEPSON.Properties.Settings.Default.Direktoriji = txtDirektoriji.Text;
+            FiskalniEPSON.Properties.Settings.Default.Save();
         }
     }
 }
