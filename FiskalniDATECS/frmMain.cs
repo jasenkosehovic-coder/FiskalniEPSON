@@ -193,7 +193,7 @@ namespace FiskalniDATECS
                 if (File.Exists(stringFiskalniLocal))
                 {
                     File.Move(stringFiskalniLocal, filePathIzvrsni);
-                    System.Threading.Thread.Sleep(1500);
+                    System.Threading.Thread.Sleep(3000);
                     this.Cursor = Cursors.Default;
                 }
                 else
@@ -500,6 +500,68 @@ namespace FiskalniDATECS
         {
             FiskalniEPSON.Properties.Settings.Default.Direktoriji = txtDirektoriji.Text;
             FiskalniEPSON.Properties.Settings.Default.Save();
+        }
+
+        private void btnDnevni_Click(object sender, EventArgs e)
+        {
+            // Upit da li ste sigurni???
+            if (MessageBox.Show("Da li ste sigurni da želite printati Dnevni izvještaj?", "Dnavni izvještaj (Z)",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            try
+            {
+                string direktoriji = txtDirektoriji.Text.Trim();
+
+                string stringFiskalniLocal = @direktoriji + @"\dnevni_" + DateTime.Now.ToString("yyyy-MM-dd") + ".eln";
+                string filePathIzvrsni = @direktoriji + @"\Temp\dnevni_" + DateTime.Now.ToString("yyyy-MM-dd") + ".eln";
+                
+                encOutput = Encoding.BigEndianUnicode;
+                SW = new StreamWriter(stringFiskalniLocal, false, encOutput);
+                
+                SW.WriteLine("Z,1,______,_,__;Z");
+                SW.Close();
+
+                if (File.Exists(stringFiskalniLocal))
+                    File.Move(stringFiskalniLocal, filePathIzvrsni);
+                
+            }
+            catch (Exception ex)
+            {
+                this.Cursor = Cursors.Default;
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnPresjek_Click(object sender, EventArgs e)
+        {
+            // Upit da li ste sigurni???
+            if (MessageBox.Show("Da li ste sigurni da želite printati Presjek stanja?", "Presjek stanja (X)",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                return;
+
+            try
+            {
+                string direktoriji = txtDirektoriji.Text.Trim();
+
+                string stringFiskalniLocal = @direktoriji + @"\presjek_" + DateTime.Now.ToString("yyyy-MM-dd") + ".eln";
+                string filePathIzvrsni = @direktoriji + @"\Temp\presjek_" + DateTime.Now.ToString("yyyy-MM-dd") + ".eln";
+
+                encOutput = Encoding.BigEndianUnicode;
+                SW = new StreamWriter(stringFiskalniLocal, false, encOutput);
+
+                SW.WriteLine("Z,1,______,_,__;X");
+                SW.Close();
+
+                if (File.Exists(stringFiskalniLocal))
+                    File.Move(stringFiskalniLocal, filePathIzvrsni);
+
+            }
+            catch (Exception ex)
+            {
+                this.Cursor = Cursors.Default;
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }

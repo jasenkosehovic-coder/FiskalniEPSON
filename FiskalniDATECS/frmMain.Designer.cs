@@ -83,6 +83,8 @@
             this.rbStopaK = new System.Windows.Forms.RadioButton();
             this.label15 = new System.Windows.Forms.Label();
             this.txtDirektoriji = new System.Windows.Forms.TextBox();
+            this.btnPresjek = new System.Windows.Forms.Button();
+            this.btnDnevni = new System.Windows.Forms.Button();
             this.gbArtikal.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.gbKupac.SuspendLayout();
@@ -567,9 +569,9 @@
             // 
             // btnPrintA4
             // 
-            this.btnPrintA4.Location = new System.Drawing.Point(436, 389);
+            this.btnPrintA4.Location = new System.Drawing.Point(489, 389);
             this.btnPrintA4.Name = "btnPrintA4";
-            this.btnPrintA4.Size = new System.Drawing.Size(130, 46);
+            this.btnPrintA4.Size = new System.Drawing.Size(77, 46);
             this.btnPrintA4.TabIndex = 30;
             this.btnPrintA4.Text = "A4";
             this.btnPrintA4.UseVisualStyleBackColor = true;
@@ -651,11 +653,33 @@
             this.txtDirektoriji.Text = "C:\\ELink 2.0";
             this.txtDirektoriji.TextChanged += new System.EventHandler(this.txtDirektoriji_TextChanged);
             // 
+            // btnPresjek
+            // 
+            this.btnPresjek.Location = new System.Drawing.Point(406, 389);
+            this.btnPresjek.Name = "btnPresjek";
+            this.btnPresjek.Size = new System.Drawing.Size(77, 46);
+            this.btnPresjek.TabIndex = 31;
+            this.btnPresjek.Text = "Presjek stanja";
+            this.btnPresjek.UseVisualStyleBackColor = true;
+            this.btnPresjek.Click += new System.EventHandler(this.btnPresjek_Click);
+            // 
+            // btnDnevni
+            // 
+            this.btnDnevni.Location = new System.Drawing.Point(323, 389);
+            this.btnDnevni.Name = "btnDnevni";
+            this.btnDnevni.Size = new System.Drawing.Size(77, 46);
+            this.btnDnevni.TabIndex = 32;
+            this.btnDnevni.Text = "Dnevni izvjestaj";
+            this.btnDnevni.UseVisualStyleBackColor = true;
+            this.btnDnevni.Click += new System.EventHandler(this.btnDnevni_Click);
+            // 
             // frmMainFiskalni
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(710, 446);
+            this.Controls.Add(this.btnDnevni);
+            this.Controls.Add(this.btnPresjek);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.txtDirektoriji);
             this.Controls.Add(this.groupBox1);
@@ -748,6 +772,8 @@
         private System.Windows.Forms.RadioButton rbStopaK;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.TextBox txtDirektoriji;
+        private System.Windows.Forms.Button btnPresjek;
+        private System.Windows.Forms.Button btnDnevni;
     }
 }
 
