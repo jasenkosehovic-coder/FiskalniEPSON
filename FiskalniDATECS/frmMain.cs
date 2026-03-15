@@ -193,7 +193,7 @@ namespace FiskalniDATECS
                 if (File.Exists(stringFiskalniLocal))
                 {
                     File.Move(stringFiskalniLocal, filePathIzvrsni);
-                    System.Threading.Thread.Sleep(3000);
+                    System.Threading.Thread.Sleep(5000);
                     this.Cursor = Cursors.Default;
                 }
                 else
